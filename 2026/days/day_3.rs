@@ -12,8 +12,8 @@ fn find_all_squares(forest: &Vec<Vec<bool>>) -> u64 {
 
     for i in 0..forest.len() {
         for j in 0..forest[0].len() {
-            if forest[i][j] && makes_a_square(i, j, forest) {
-                count += 1;
+            if forest[i][j] {
+                count += squares_made_with_top_left(i, j, forest);
             }
         }
     }
@@ -21,14 +21,23 @@ fn find_all_squares(forest: &Vec<Vec<bool>>) -> u64 {
     count
 }
 
-fn makes_a_square(i: usize, j: usize, forest: &Vec<Vec<bool>>) -> bool {
-    for i2 in i..forest.len() {
-        for j2 in (j + 1)..forest[i2].len() {
-            println!("todo");
+fn squares_made_with_top_left(i: usize, j: usize, forest: &Vec<Vec<bool>>) -> u64 {
+    let mut squares = 0;
+
+    for top_right in (j + 1)..forest[i].len() {
+        if forest[i][top_right] {
+            let square_side_len = top_right - j;
+
+            if i + square_side_len < forest.len()
+                && forest[i + square_side_len][j]
+                && forest[i + square_side_len][top_right]
+            {
+                squares += 1;
+            }
         }
     }
 
-    false
+    squares
 }
 
 fn parse_contents(contents: String) -> Vec<Vec<bool>> {
